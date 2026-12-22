@@ -114,7 +114,7 @@ function CarveLVM {
   # Let's only attempt this if we're a secondary EBS
   if [[ ${CHROOTDEV} == /dev/xvda ]] || [[ ${CHROOTDEV} == /dev/nvme0n1 ]]
   then
-    err_exit "Skipping explicit pvcreate opertion... " NONE
+    err_exit "Skipping explicit pvcreate operation... " NONE
   else
     err_exit "Creating LVM2 PV ${CHROOTDEV}${PARTPRE:-}4..." NONE
     pvcreate "${CHROOTDEV}${PARTPRE:-}4" || \
