@@ -1,7 +1,7 @@
 # Introduction
 
 This project contains the build-automation for creating LVM-enabled Enterprise
-Linux 9 AMIs for use in AWS envrionments. Testing and support will be given to
+Linux 9 AMIs for use in AWS environments. Testing and support will be given to
 RHEL 9 and CentOS 9-stream. Other EL9-derivatives should also work. However,
 there are currently no plans by the project-owners to specifically verify
 compatibility with other RHEL9-adjacent distributions.
@@ -21,9 +21,9 @@ required:
 * `/home` (per: V-257843/RHEL-09-231010)
 * `/tmp` (per: V-257844/RHEL-09-231015)
 * `/var` (per: V-257845/RHEL-09-231020)
-* `/var/log` (per: V-257846RHEL-09-231025)
+* `/var/log` (per: V-257846/RHEL-09-231025)
 * `/var/log/audit` (per: V-257847/RHEL-09-231030)
-* `/var/tmp` (per: V-257848 /RHEL-09-231035)
+* `/var/tmp` (per: V-257848/RHEL-09-231035)
 
 The images published by this project owner to AWS &ndash; in the commercial and
 GovCloud partitions &ndash; have a filesystem layout that looks like:
@@ -62,7 +62,7 @@ system-security features to be enabled:
 
 This capability is offered as some organizations' security-auditors not only
 require that some or all of these features be enabled, but that they be enabled
-"from birth" (i.e., a configuraton-reboot to activate them is not sufficient).
+"from birth" (i.e., a configuration-reboot to activate them is not sufficient).
 
 As of the writing of this guide:
 * FIPS mode is enabled (verify with `fips-mode-setup --check`)
@@ -102,6 +102,6 @@ AWS-enablement is provided through the [AWSutils.sh](AWSutils.sh) script. This s
 * AWS CloudFormation bootstrapper (cfn-bootstrap): See ["CloudFormation helper scripts reference"](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-helper-scripts-reference.html#cfn-helper-scripts-reference-downloads) for default, AWS-managed locations for the `cfn-bootstrap` Python modules
 * AWS SSM Agent: See the _AWS Systems Manager_ document's [Quick Installation Commands](https://docs.aws.amazon.com/systems-manager/latest/userguide/agent-install-rhel-8-9.html#quick-install-rhel-8-9) section for default, AWS-managed locations for the Amazon SSM Agent RPM
 
-This scriipt can also enable arbitrary systemd services. Typically, this will just be the `amazon-ssm-agent` service.
+This script can also enable arbitrary systemd services. Typically, this will just be the `amazon-ssm-agent` service.
 
 Invoke the `./AWSutils.sh` with either the `-h` or `--help` for the list of flags necessary to specify the above installation-options.

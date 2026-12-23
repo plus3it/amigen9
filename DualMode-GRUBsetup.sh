@@ -113,7 +113,7 @@ then
     grub2-efi-x64-modules
 
   # Ensure boot-manager entry is present
-  if [[ $( efibootmgr | grep -q 'Amazon with FIPS' )$? -ne 0 ]]
+  if ! grep -q 'AL2023 with FIPS' < <(efibootmgr)
   then
     efibootmgr -c -d "${GRUB_TARG}" -L 'AL2023 with FIPS' -l '\EFI\amzn\grubx64.efi'
   fi
